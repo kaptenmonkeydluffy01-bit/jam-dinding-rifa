@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jam Dinding Digital Estetis</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap');
+
+        body {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            font-family: 'JetBrains+Mono', monospace;
+            height: 100vh;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            color: #fff;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 2rem;
+            padding: 3rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .glass-card:hover {
+            transform: scale(1.02);
+        }
+
+        .time-display {
+            font-size: 6rem;
+            font-weight: 700;
+            letter-spacing: -2px;
+            background: linear-gradient(to bottom, #fff, #94a3b8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .date-display {
+            font-size: 1.25rem;
+            color: #60a5fa;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            margin-bottom: 0.5rem;
+        }
+
+        .seconds {
+            font-size: 2rem;
+            margin-left: 0.5rem;
+            opacity: 0.6;
+        }
+
+        .glow {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(96, 165, 250, 0.15) 0%, rgba(0, 0, 0, 0) 70%);
+            border-radius: 50%;
+            z-index: -1;
+            filter: blur(40px);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="glow"></div>
+    
+    <div class="glass-card">
+        <!-- Bagian Tanggal -->
+        <div id="date" class="date-display">MEMUAT TANGGAL...</div>
+        
+        <!-- Bagian Waktu -->
+        <div class="flex items-baseline justify-center">
+            <div id="time" class="time-display">00:00</div>
+            <div id="seconds" class="seconds">00</div>
+        </div>
+
+        <!-- Pesan Tambahan -->
+        <p class="mt-6 text-slate-400 text-sm italic">
+            "Waktu adalah aset yang paling berharga."
+        </p>
+    </div>
+
+    <script>
+        /**
+         * Fungsi untuk memperbarui jam secara real-time
+         */
+        function updateClock() {
+            const now = new Date();
+            
+            // Format Jam dan Menit
+            const hours = String(now.getHours()).padStart(2, '0');
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            const seconds = String(now.getSeconds()).padStart(2, '0');
+            
+            // Format Tanggal Indonesia
+            const options = { 
+                weekday: 'long', 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric' 
+            };
+            const dateString = now.toLocaleDateString('id-ID', options);
+
+            // Update DOM
+            document.getElementById('time').textContent = `${hours}:${minutes}`;
+            document.getElementById('seconds').textContent = seconds;
+            document.getElementById('date').textContent = dateString;
+        }
+
+        // Jalankan setiap detik
+        setInterval(updateClock, 1000);
+        
+        // Jalankan langsung saat halaman dimuat
+        window.onload = updateClock;
+
+        // Efek interaktif sederhana pada mouse
+        document.addEventListener('mousemove', (e) => {
+            const glow = document.querySelector('.glow');
+            glow.style.left = (e.pageX - 150) + 'px';
+            glow.style.top = (e.pageY - 150) + 'px';
+        });
+    </script>
+</body>
+</html>
